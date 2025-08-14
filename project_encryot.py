@@ -2,7 +2,7 @@ import tkinter as tk
 import unicodedata
 
 
-def open_second_window1():
+def open_first_window():
     second_window1 = tk.Toplevel(root)
     second_window1.title("MALEK ALZAEEM-1")
     second_window1.geometry("700x470+400+200")
@@ -168,7 +168,7 @@ def open_second_window1():
 
 
 
-def open_second_window2():
+def open_second_window():
     second_window2 = tk.Toplevel(root)
     second_window2.title("MALEK ALZAEEM-2")
     second_window2.geometry("700x470+400+200")
@@ -256,7 +256,7 @@ def open_second_window2():
 
 
 
-def open_second_window3():
+def open_third_window():
     second_window3 = tk.Toplevel(root)
     second_window3.title("MALEK ALZAEEM-3")
     second_window3.geometry("700x470+400+200")
@@ -352,7 +352,7 @@ def open_second_window3():
 
 
 
-def open_second_window4():
+def open_fourth_window():
     second_window4 = tk.Toplevel(root)
     second_window4.title("MALEK ALZAEEM-4")
     second_window4.geometry("700x470+400+200")
@@ -405,7 +405,7 @@ def open_second_window4():
 
 
 
-def open_second_window5():
+def open_fifth_window():
     second_window5 = tk.Toplevel(root)
     second_window5.title("MALEK ALZAEEM-5")
     second_window5.geometry("700x470+400+200")
@@ -514,7 +514,7 @@ def open_second_window5():
 
 
 
-def open_second_window6():
+def open_sixth_window():
     second_window6 = tk.Toplevel(root)
     second_window6.title("MALEK ALZAEEM-6")
     second_window6.geometry("700x470+400+200")
@@ -642,23 +642,23 @@ button_frame2.pack(pady=20)
 button_frame3 = tk.Frame(root)
 button_frame3.pack(pady=20)
 
-open_button = tk.Button(button_frame1, text="All" ,bg='orange' , height=3, width=15, command=open_second_window1)
+open_button = tk.Button(button_frame1, text="All" ,bg='orange' , height=3, width=15, command=open_first_window)
 open_button.pack(side=tk.LEFT,padx=5)
 
-open_button2 = tk.Button(button_frame1, text="Caesar" ,bg='orange' , height=3, width=15,command=open_second_window2 )
+open_button2 = tk.Button(button_frame1, text="Caesar" ,bg='orange' , height=3, width=15,command=open_second_window )
 open_button2.pack(side=tk.LEFT,padx=5)
 
-open_button = tk.Button(button_frame2, text="Polyalphaptk" ,bg='orange' , height=3, width=15,  command=open_second_window3)
+open_button = tk.Button(button_frame2, text="Polyalphaptk" ,bg='orange' , height=3, width=15,  command=open_third_window)
 open_button.pack(side=tk.LEFT,padx=5)
 
-open_button2 = tk.Button(button_frame2, text="Alphabet" ,bg='orange' , height=3, width=15, command=open_second_window4)
+open_button2 = tk.Button(button_frame2, text="Alphabet" ,bg='orange' , height=3, width=15, command=open_fourth_window)
 open_button2.pack(side=tk.LEFT,padx=5)
 
-open_button2 = tk.Button(button_frame3, text="Veganer" ,bg='orange' , height=3, width=15,  command=open_second_window5)
+open_button2 = tk.Button(button_frame3, text="Veganer" ,bg='orange' , height=3, width=15,  command=open_fifth_window)
 open_button2.pack(side=tk.LEFT,padx=5)
 
 
-open_button2 = tk.Button(button_frame3, text="Mixde" ,bg='orange' , height=3, width=15, command=open_second_window6 )
+open_button2 = tk.Button(button_frame3, text="Mixde" ,bg='orange' , height=3, width=15, command=open_sixth_window )
 open_button2.pack(side=tk.LEFT,padx=5)
 
 
