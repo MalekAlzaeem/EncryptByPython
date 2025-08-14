@@ -1,4 +1,5 @@
 import tkinter as tk
+import unicodedata
 
 
 def open_second_window1():
@@ -191,7 +192,7 @@ button_frame2.pack(pady=20)
 button_frame3 = tk.Frame(root)
 button_frame3.pack(pady=20)
 
-open_button = tk.Button(button_frame1, text="All" ,bg='orange' , height=3, width=15, )
+open_button = tk.Button(button_frame1, text="All" ,bg='orange' , height=3, width=15, command=open_second_window1)
 open_button.pack(side=tk.LEFT,padx=5)
 
 open_button2 = tk.Button(button_frame1, text="Caesar" ,bg='orange' , height=3, width=15, )
