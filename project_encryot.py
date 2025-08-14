@@ -2,6 +2,10 @@ import tkinter as tk
 
 
 
+def exit_program():
+    root.destroy()   
+
+
 
 root = tk.Tk()
 root.title("CRYPTOGRAPHY")
@@ -40,7 +44,7 @@ open_button2 = tk.Button(button_frame3, text="Mixde" ,bg='orange' , height=3, wi
 open_button2.pack(side=tk.LEFT,padx=5)
 
 
-exit_button = tk.Button(root, text="خروج" ,bg='orange' , height=2, width=34, )
+exit_button = tk.Button(root, text="EXIT" ,bg='orange' , height=2, width=34, command=exit_program)
 exit_button.pack(pady=10)
 
 root.mainloop()
