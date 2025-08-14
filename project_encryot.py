@@ -168,6 +168,94 @@ def open_second_window1():
 
 
 
+def open_second_window2():
+    second_window2 = tk.Toplevel(root)
+    second_window2.title("MALEK ALZAEEM-2")
+    second_window2.geometry("700x470+400+200")
+    second_window2.configure(bg='beige')
+
+    label = tk.Label(second_window2, text="CRYPTOGRAPHY")
+    label.pack(pady=20)
+    eng_cap = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+    eng_sml = "abcdefghijklmnopqrstuvwxyz"
+    arbic = "ؠءآأؤإئابةتثجحخدذرزسشصضطظعغػؼؽؾؿفقكلمنهوىيًٌٍَُِّْٕٖٜٟٓٔٗ٘ٙٚٛٝٞ"
+
+    def enc_casaer(Plint_Text, key):
+        result = ""
+        for i in Plint_Text:
+            if i.isalpha():
+                poo = unicodedata.name(i).split()
+                if poo[1] == "CAPITAL":
+                    result += eng_cap[(eng_cap.index(i) + key) % len(eng_cap)]
+                elif poo[1] == "SMALL":
+                    result += eng_sml[(eng_sml.index(i) + key) % len(eng_sml)]
+                elif poo[0] == "ARABIC":
+                    result += arbic[(arbic.index(i) + key) % len(arbic)]
+            else:
+                result += i
+        return result        
+    def dec_casaer(cipher_text, key):
+        result = ""
+        for i in cipher_text:
+            if i.isalpha():
+                poo = unicodedata.name(i).split()
+                if poo[1] == "CAPITAL":
+                    result += eng_cap[(eng_cap.index(i) - key) % len(eng_cap)]
+                elif poo[1] == "SMALL":
+                    result += eng_sml[(eng_sml.index(i) - key) % len(eng_sml)]
+                elif poo[0] == "ARABIC": 
+                    result += arbic[(arbic.index(i) - key) % len(arbic)]
+            else:
+                result += i
+        return result         
+
+    def encrypt_text1():
+        plain_Text = entry_text.get("1.0", tk.END).strip()
+        shift = int(entry_shift.get())
+        encrypted = enc_casaer(plain_Text, shift)
+        encrypted_label.config(text=f"Ciphar-Text: {encrypted}")
+
+    def decrypt_text1():
+        ciphertext = entry_text.get("1.0", tk.END).strip()
+        shift = int(entry_shift.get())
+        decrypted = dec_casaer(ciphertext, shift)
+        decrypted_label.config(text=f"Plain-Text: {decrypted}")
+
+
+    label_text = tk.Label(second_window2, text="Enter the text:")
+    label_text.pack()
+
+    entry_text = tk.Text(second_window2, height=7, width=50 ,bg='light yellow')
+    entry_text.pack()
+
+    label_shift = tk.Label(second_window2, text="Enter the key:")
+    label_shift.pack()
+
+    entry_shift = tk.Entry(second_window2 ,bg='light yellow')
+    entry_shift.pack()
+
+    button_frame1 = tk.Frame(second_window2)
+    button_frame1.pack(pady=20) 
+
+    encrypt_button = tk.Button(button_frame1 ,bg='orange', text="ENCRYPTION", command=encrypt_text1)
+    encrypt_button.pack(side=tk.LEFT,padx=5)
+
+    decrypt_button = tk.Button(button_frame1 ,bg='orange', text="DECRYPTION", command=decrypt_text1)
+    decrypt_button.pack(side=tk.LEFT,padx=5)
+
+    encrypted_label = tk.Label(second_window2, text="Plain-Text:")
+    encrypted_label.pack()
+
+    decrypted_label = tk.Label(second_window2, text="Ciphar-Text:")
+    decrypted_label.pack()
+    
+    close_button = tk.Button(second_window2 ,bg='orange'  , width=10, text="Back", command=second_window2.destroy)
+    close_button.pack(pady=10)
+
+
+
+
+
 
 
 def exit_program():
@@ -195,7 +283,7 @@ button_frame3.pack(pady=20)
 open_button = tk.Button(button_frame1, text="All" ,bg='orange' , height=3, width=15, command=open_second_window1)
 open_button.pack(side=tk.LEFT,padx=5)
 
-open_button2 = tk.Button(button_frame1, text="Caesar" ,bg='orange' , height=3, width=15, )
+open_button2 = tk.Button(button_frame1, text="Caesar" ,bg='orange' , height=3, width=15,command=open_second_window2 )
 open_button2.pack(side=tk.LEFT,padx=5)
 
 open_button = tk.Button(button_frame2, text="Polyalphaptk" ,bg='orange' , height=3, width=15, )
