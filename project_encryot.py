@@ -665,4 +665,7 @@ open_button2.pack(side=tk.LEFT,padx=5)
 exit_button = tk.Button(root, text="EXIT" ,bg='orange' , height=2, width=34, command=exit_program)
 exit_button.pack(pady=10)
 
+label_text = tk.Label(root, text="Developed by MALEK ALZAEEM")
+label_text.pack()
+
 root.mainloop()
