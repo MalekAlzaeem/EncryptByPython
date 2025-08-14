@@ -256,6 +256,108 @@ def open_second_window2():
 
 
 
+def open_second_window3():
+    # إنشاء نافذة جديدة
+    second_window3 = tk.Toplevel(root)
+    second_window3.title("MALEK ALZAEEM-3")
+    second_window3.geometry("700x470+400+200")
+    second_window3.configure(bg='beige')
+
+    label = tk.Label(second_window3, text="CRYPTOGRAPHY")
+    label.pack(pady=20)
+
+    def enc_poly(text,key):
+        result=""
+        cont=0
+        pre=0
+        for i in text:
+            if i.isalpha():
+                if cont == 0:
+                    pv=ord(i)-97
+                    result+=chr((pv+key)%26 + 97)
+                    cont+=1
+                    pre=pv
+                else:
+                    pv=ord(i)-97
+                    result+=chr((pv+pre)%26+97)
+                    pre=pv
+            else:
+                result+=i
+        return result
+
+
+    def dec_poly(ciphertext, key):
+        result = ''
+        count = 0
+        pre_index = 0
+
+        for i in ciphertext:
+            if i.isalpha():
+                if count == 0:
+                    cv = ord(i) - 97
+                    result += chr((cv - key + 26) % 26 + 97)
+                    count += 1
+                    pre_index = ord(result[-1]) - 97
+                else:
+                    cv = ord(i) - 97
+                    result += chr((cv - pre_index + 26) % 26 + 97)
+                    pre_index = ord(result[-1]) - 97
+            else:
+                result += i
+            
+        return result
+
+
+    def encrypt_text2():
+        plaintext = entry_text.get("1.0", tk.END).strip()
+        shift = int(entry_shift.get())
+        encrypted = enc_poly(plaintext, shift)
+        encrypted_label.config(text=f"Ciphar-Text: {encrypted}")
+
+    def decrypt_text2():
+        ciphertext = entry_text.get("1.0", tk.END).strip()
+        shift = int(entry_shift.get())
+        decrypted = dec_poly(ciphertext, shift)
+        decrypted_label.config(text=f"Plain-Text: {decrypted}")
+
+    label_text = tk.Label(second_window3, text="Enter the text:")
+    label_text.pack()
+
+    entry_text = tk.Text(second_window3, height=7, width=50 ,bg='light yellow')
+    entry_text.pack()
+
+    label_shift = tk.Label(second_window3, text="Enter the key:")
+    label_shift.pack()
+
+    entry_shift = tk.Entry(second_window3 ,bg='light yellow')
+    entry_shift.pack()
+
+    button_frame1 = tk.Frame(second_window3)
+    button_frame1.pack(pady=20) 
+
+    encrypt_button = tk.Button(button_frame1 ,bg='orange', text="ENCRYPTION", command=encrypt_text2)
+    encrypt_button.pack(side=tk.LEFT,padx=5)
+
+    decrypt_button = tk.Button(button_frame1 ,bg='orange', text="DECRYPTION", command=decrypt_text2)
+    decrypt_button.pack(side=tk.LEFT,padx=5)
+
+    encrypted_label = tk.Label(second_window3, text="Plain-Text:")
+    encrypted_label.pack()
+
+    decrypted_label = tk.Label(second_window3, text="Ciphar-Text:")
+    decrypted_label.pack()
+
+    close_button = tk.Button(second_window3 ,bg='orange'  , width=10, text="Back", command=second_window3.destroy)
+    close_button.pack(pady=10)
+
+
+
+
+
+
+
+
+
 
 
 def exit_program():
@@ -286,7 +388,7 @@ open_button.pack(side=tk.LEFT,padx=5)
 open_button2 = tk.Button(button_frame1, text="Caesar" ,bg='orange' , height=3, width=15,command=open_second_window2 )
 open_button2.pack(side=tk.LEFT,padx=5)
 
-open_button = tk.Button(button_frame2, text="Polyalphaptk" ,bg='orange' , height=3, width=15, )
+open_button = tk.Button(button_frame2, text="Polyalphaptk" ,bg='orange' , height=3, width=15,  command=open_second_window3)
 open_button.pack(side=tk.LEFT,padx=5)
 
 open_button2 = tk.Button(button_frame2, text="Alphabet" ,bg='orange' , height=3, width=15, )
