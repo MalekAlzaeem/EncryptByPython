@@ -1,6 +1,173 @@
 import tkinter as tk
 
 
+def open_second_window1():
+    second_window1 = tk.Toplevel(root)
+    second_window1.title("MALEK ALZAEEM-1")
+    second_window1.geometry("700x470+400+200")
+    second_window1.configure(bg='beige')
+    label = tk.Label(second_window1, text="CRYPTOGRAPHY")
+    label.pack(pady=20)
+    eng_cap = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+    eng_sml = "abcdefghijklmnopqrstuvwxyz"
+    def encrpt(Text, key):
+                result = ""
+                for i in Text:
+                    if i.isalpha():
+                        poo = unicodedata.name(i).split()
+                        if poo[1] == "CAPITAL":
+                            result += eng_cap[(eng_cap.index(i) + key) % len(eng_cap)]
+                        elif poo[1] == "SMALL":
+                            result += eng_sml[(eng_sml.index(i) + key) % len(eng_sml)]
+                        else:
+                            print("error")                
+                    else:
+                        result += i
+                text2=result
+
+                
+                text3= result
+
+                alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+                reversed_alphabet = alphabet[::-1] 
+                result = ""
+
+                for char in text2: 
+                    if char.upper() in alphabet:
+                        index = alphabet.index(char.upper())
+                        if char.isupper():
+                            result += reversed_alphabet[index]  
+                        else:
+                            result += reversed_alphabet[index].lower()  
+                    else:
+                        result += char  
+                
+                text3=result
+            
+                result=''
+                count=0
+                pre_index=0
+
+                for i in text3:
+                    if i.isalpha():
+                        if count==0:
+                            pv=ord(i)-97   
+                            result+=chr((pv+key) %26+97) 
+                            count+=1   
+                            pre_index=pv  
+
+                        else:
+                            pv=ord(i)-97
+                            result+=chr((pv+pre_index)%26+97)
+                            pre_index=pv 
+                    else:
+                        result+=i 
+                return result
+
+
+
+            
+
+    def decrypt(text,key):
+                result1=""
+                count = 0
+                pre_index = 0
+
+                for i in text:
+                    if i.isalpha():
+                        if count == 0:
+                            cv = ord(i) - 97
+                            result1 += chr((cv - key + 26) % 26 + 97)
+                            count += 1
+                            pre_index = ord(result1[-1]) - 97
+                        else:
+                            cv = ord(i) - 97
+                            result1 += chr((cv - pre_index + 26) % 26 + 97)
+                            pre_index = ord(result1[-1]) - 97
+                    else:
+                        result1 += i
+                text2=result1
+                result2=""
+                alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+                reversed_alphabet = alphabet[::-1] 
+
+                for char in text2: 
+                    if char.upper() in alphabet:
+                        index = alphabet.index(char.upper())
+                        if char.isupper():
+                            result2 += reversed_alphabet[index]  
+                        else:
+                            result2 += reversed_alphabet[index].lower()  
+                    else:
+                        result2 += char  
+
+                tteext= result2
+                result3=""
+                for i in tteext:
+                    if i.isalpha():
+                        poo = unicodedata.name(i).split()
+                        if poo[1] == "CAPITAL":
+                            result3 += eng_cap[(eng_cap.index(i) - key) % len(eng_cap)]
+                        elif poo[1] == "SMALL":
+                            result3 += eng_sml[(eng_sml.index(i) - key) % len(eng_sml)]
+                        else:
+                            print("errer")                
+                    else:
+                        result3 += i
+                return result3
+
+
+
+    def encrypt_text():
+        plaintext = entry_text.get("1.0", tk.END).strip()
+        shift = int(entry_shift.get())
+        encrypted = encrpt(plaintext, shift)
+        encrypted_label.config(text=f"Ciphar-Text: {encrypted}")
+
+    def decrypt_text():
+        ciphertext = entry_text.get("1.0", tk.END).strip()
+        shift = int(entry_shift.get())
+        decrypted = decrypt(ciphertext, shift)
+        decrypted_label.config(text=f"Plain-Text: {decrypted}")
+
+        
+      
+
+    label_text = tk.Label(second_window1, text="Enter the text:")
+    label_text.pack()
+
+    entry_text = tk.Text(second_window1, height=7, width=50 ,bg='light yellow')
+    entry_text.pack()
+
+    label_shift = tk.Label(second_window1, text="Enter the key:")
+    label_shift.pack()
+
+    entry_shift = tk.Entry(second_window1,bg='light yellow')
+    entry_shift.pack()
+
+    button_frame1 = tk.Frame(second_window1)
+    button_frame1.pack(pady=20)  
+
+    encrypt_button = tk.Button(button_frame1 ,bg='orange', text="ENCRYPTION", command=encrypt_text)
+    encrypt_button.pack(side=tk.LEFT,padx=5)
+
+    decrypt_button = tk.Button(button_frame1 ,bg='orange', text="DECRYPTION", command=decrypt_text)
+    decrypt_button.pack(side=tk.LEFT,padx=5)
+
+    encrypted_label = tk.Label(second_window1, text="Ciphar-Text:")
+    encrypted_label.pack()
+
+    decrypted_label = tk.Label(second_window1, text="Plain-Text:")
+    decrypted_label.pack()
+
+    back_button2 = tk.Button(second_window1 ,bg='orange'  , width=10, text="Back",command=second_window1.destroy)
+    back_button2.pack(pady=10)
+
+
+
+
+
+
 
 def exit_program():
     root.destroy()   
