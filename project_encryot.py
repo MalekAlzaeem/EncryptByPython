@@ -514,6 +514,111 @@ def open_second_window5():
 
 
 
+def open_second_window6():
+    second_window6 = tk.Toplevel(root)
+    second_window6.title("MALEK ALZAEEM-6")
+    second_window6.geometry("700x470+400+200")
+    second_window6.configure(bg='beige')
+
+    label = tk.Label(second_window6, text="CRYPTOGRAPHY")
+    label.pack(pady=20)
+
+    def enc_mixde(text,key):
+        key_list=""
+        key=key.lower()
+        for char in key:
+            if char not in key_list and "a" <= char <= "z":
+                key_list+=char
+
+        for i in range(ord("a"),ord("z")+1):
+            if chr(i) not in key_list:
+                key_list+=chr(i)
+        ctext=""
+        for i in text:
+            if "a" <= i.lower() <= "z":
+                if i.isupper():
+                    val=ord(i)-65 #2
+                    ctext+=key_list[val].upper()
+                else:
+                    val=ord(i)-97 #2
+                    ctext+=key_list[val]
+            else:
+                ctext+=i
+        return ctext
+        
+
+
+    def dec_mixde(text,key):
+        key_list=""
+        key=key.lower()
+        for char in key:
+            if char not in key_list and "a" <= char <= "z":
+                key_list+=char
+
+        for i in range(ord("a"),ord("z")+1):
+            if chr(i) not in key_list:
+                key_list+=chr(i)
+        ctext=""
+        for i in text:
+            if "a" <= i.lower() <= "z":
+                if i.isupper():
+                    val=key_list.index(i.lower())+65
+                    ctext+=chr(val)
+                else:
+                    val=key_list.index(i)+97
+                    ctext+=chr(val)
+            else:
+                ctext+=i
+        return ctext
+
+    def encrypt_text5():
+        pl_Text = entry_text.get("1.0", tk.END).strip()
+        shift = entry_shift.get()
+        encrypted = enc_mixde(pl_Text, shift)
+        encrypted_label.config(text=f"Ciphar-Text: {encrypted}")
+
+    def decrypt_text5():
+        cipher_text = entry_text.get("1.0", tk.END).strip()
+        shift = entry_shift.get()
+        decrypted = dec_mixde(cipher_text, shift)
+        decrypted_label.config(text=f"Plain-Text: {decrypted}")
+
+
+    label_text = tk.Label(second_window6, text="Enter the text:")
+    label_text.pack()
+
+    entry_text = tk.Text(second_window6, height=7, width=50 ,bg='light yellow')
+    entry_text.pack()
+
+    label_shift = tk.Label(second_window6, text="Enter the key:")
+    label_shift.pack()
+
+    entry_shift = tk.Entry(second_window6 ,bg='light yellow')
+    entry_shift.pack()
+
+    button_frame1 = tk.Frame(second_window6)
+    button_frame1.pack(pady=20) 
+
+    encrypt_button = tk.Button(button_frame1 ,bg='orange', text="ENCRYPTION", command=encrypt_text5)
+    encrypt_button.pack(side=tk.LEFT,padx=5)
+
+    decrypt_button = tk.Button(button_frame1 ,bg='orange', text="DECRYPTION", command=decrypt_text5)
+    decrypt_button.pack(side=tk.LEFT,padx=5)
+
+    encrypted_label = tk.Label(second_window6, text="Plain-Text:")
+    encrypted_label.pack()
+
+    decrypted_label = tk.Label(second_window6, text="Ciphar-Text:")
+    decrypted_label.pack()
+
+    close_button = tk.Button(second_window6 ,bg='orange'  , width=10 , text="Back", command=second_window6.destroy)
+    close_button.pack(pady=10)
+
+
+
+
+
+
 
 def exit_program():
     root.destroy()   
@@ -553,7 +658,7 @@ open_button2 = tk.Button(button_frame3, text="Veganer" ,bg='orange' , height=3, 
 open_button2.pack(side=tk.LEFT,padx=5)
 
 
-open_button2 = tk.Button(button_frame3, text="Mixde" ,bg='orange' , height=3, width=15, )
+open_button2 = tk.Button(button_frame3, text="Mixde" ,bg='orange' , height=3, width=15, command=open_second_window6 )
 open_button2.pack(side=tk.LEFT,padx=5)
 
 
