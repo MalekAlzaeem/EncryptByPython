@@ -405,6 +405,114 @@ def open_second_window4():
 
 
 
+def open_second_window5():
+    second_window5 = tk.Toplevel(root)
+    second_window5.title("MALEK ALZAEEM-5")
+    second_window5.geometry("700x470+400+200")
+    second_window5.configure(bg='beige')
+
+    label = tk.Label(second_window5, text="CRYPTOGRAPHY")
+    label.pack(pady=20)
+
+
+    def enc_ve(text,key):
+        result=""
+        if len(text)<len(key):
+            for i in range(len(text)):
+                if text[i].isalpha():
+                    num1=ord(text[i])-97
+                    num2=ord(key[i])-97
+                    num3=(num1+num2)%26+97
+                    result+=chr(num3)
+                else:
+                    result+=text[i]
+            return result
+        else:    
+            for j in range(len(text)) :
+                if text[j].isalpha():
+                    num1=ord(text[j])-97
+                    num2=ord(key[j])-97
+                    num3=(num1+num2)%26+97
+                    result+=chr(num3)
+                else:
+                    result+=text[j]
+        return result
+
+    def dec_ve(text,key):
+        result=""
+        if len(text)<len(key):
+            for i in range(len(text)):
+                if text[i].isalpha():
+                    num1=ord(text[i])-97
+                    num2=ord(key[i])-97
+                    num3=(num1-num2)%26+97
+                    result+=chr(num3)
+                else:
+                    result+=text[i]
+            return result
+
+        else:
+            for i in range(len(text)-len(key)) :
+                key+=key[i]
+                for j in range(len(text)) :
+                    if text[j].isalpha():
+                        num1=ord(text[j])-97
+                        num2=ord(key[j])-97
+                        num3=(num1-num2)%26+97
+                        result+=chr(num3)
+                    else:
+                        result+=text[j]
+        return result
+
+
+
+
+    def encrypt_text4():
+        pl_Text = entry_text.get("1.0", tk.END).strip()
+        shift = entry_shift.get()
+        encrypted = enc_ve(pl_Text, shift)
+        encrypted_label.config(text=f"Ciphar-Text: {encrypted}")
+
+    def decrypt_text4():
+        cipher_text = entry_text.get("1.0", tk.END).strip()
+        shift = entry_shift.get()
+        decrypted = dec_ve(cipher_text, shift)
+        decrypted_label.config(text=f"Plain-Text: {decrypted}")
+
+
+    label_text = tk.Label(second_window5, text="Enter the text:")
+    label_text.pack()
+
+    entry_text = tk.Text(second_window5, height=7, width=50 ,bg='light yellow')
+    entry_text.pack()
+
+    label_shift = tk.Label(second_window5, text="Enter the key:")
+    label_shift.pack()
+
+    entry_shift = tk.Entry(second_window5 ,bg='light yellow')
+    entry_shift.pack()
+
+    button_frame1 = tk.Frame(second_window5)
+    button_frame1.pack(pady=20) 
+
+    encrypt_button = tk.Button(button_frame1 ,bg='orange', text="ENCRYPTION", command=encrypt_text4)
+    encrypt_button.pack(side=tk.LEFT,padx=5)
+
+    decrypt_button = tk.Button(button_frame1 ,bg='orange', text="DECRYPTION", command=decrypt_text4)
+    decrypt_button.pack(side=tk.LEFT,padx=5)
+
+    encrypted_label = tk.Label(second_window5, text="Plain-Text:")
+    encrypted_label.pack()
+
+    decrypted_label = tk.Label(second_window5, text="Ciphar-Text:")
+    decrypted_label.pack()
+
+    close_button = tk.Button(second_window5 ,bg='orange'  , width=10, text="Back", command=second_window5.destroy)
+    close_button.pack(pady=10)
+
+
+
+
 
 
 def exit_program():
@@ -441,7 +549,7 @@ open_button.pack(side=tk.LEFT,padx=5)
 open_button2 = tk.Button(button_frame2, text="Alphabet" ,bg='orange' , height=3, width=15, command=open_second_window4)
 open_button2.pack(side=tk.LEFT,padx=5)
 
-open_button2 = tk.Button(button_frame3, text="Veganer" ,bg='orange' , height=3, width=15,)
+open_button2 = tk.Button(button_frame3, text="Veganer" ,bg='orange' , height=3, width=15,  command=open_second_window5)
 open_button2.pack(side=tk.LEFT,padx=5)
 
 
