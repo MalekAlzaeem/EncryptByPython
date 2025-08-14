@@ -257,7 +257,6 @@ def open_second_window2():
 
 
 def open_second_window3():
-    # إنشاء نافذة جديدة
     second_window3 = tk.Toplevel(root)
     second_window3.title("MALEK ALZAEEM-3")
     second_window3.geometry("700x470+400+200")
@@ -353,6 +352,54 @@ def open_second_window3():
 
 
 
+def open_second_window4():
+    second_window4 = tk.Toplevel(root)
+    second_window4.title("MALEK ALZAEEM-4")
+    second_window4.geometry("700x470+400+200")
+    second_window4.configure(bg='beige')
+
+    label = tk.Label(second_window4, text="CRYPTOGRAPHY")
+    label.pack(pady=20)
+
+    def enc_alphabet(text5):
+        alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+        reversed_alphabet = alphabet[::-1] 
+        result = ""
+
+        for char in text5: 
+            if char.upper() in alphabet:
+                index = alphabet.index(char.upper())
+                if char.isupper():
+                    result += reversed_alphabet[index]  
+                else:
+                    result += reversed_alphabet[index].lower()  
+            else:
+                result += char  
+                
+        return result
+
+
+    def encrypt_text3():
+        plaintext = entry_text.get("1.0", tk.END).strip()
+        encrypted = enc_alphabet(plaintext)
+        encrypted_label.config(text=f"text : {encrypted}")
+
+
+    label_text = tk.Label(second_window4, text="Enter the text:")
+    label_text.pack()
+
+    entry_text = tk.Text(second_window4, height=7, width=50 ,bg='light yellow')
+    entry_text.pack()
+
+    encrypt_button = tk.Button(second_window4 ,bg='orange', text="ENCRYP-DECRYPT", command=encrypt_text3)
+    encrypt_button.pack()
+
+
+    encrypted_label = tk.Label(second_window4, text="Plain-Text:")
+    encrypted_label.pack()
+
+    close_button = tk.Button(second_window4 ,bg='orange'  , width=10, text="Back", command=second_window4.destroy)
+    close_button.pack(pady=10)
 
 
 
@@ -391,7 +438,7 @@ open_button2.pack(side=tk.LEFT,padx=5)
 open_button = tk.Button(button_frame2, text="Polyalphaptk" ,bg='orange' , height=3, width=15,  command=open_second_window3)
 open_button.pack(side=tk.LEFT,padx=5)
 
-open_button2 = tk.Button(button_frame2, text="Alphabet" ,bg='orange' , height=3, width=15, )
+open_button2 = tk.Button(button_frame2, text="Alphabet" ,bg='orange' , height=3, width=15, command=open_second_window4)
 open_button2.pack(side=tk.LEFT,padx=5)
 
 open_button2 = tk.Button(button_frame3, text="Veganer" ,bg='orange' , height=3, width=15,)
